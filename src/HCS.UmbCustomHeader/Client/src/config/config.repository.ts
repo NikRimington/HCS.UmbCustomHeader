@@ -13,10 +13,8 @@ async function fetchGroupedNavConfig(host: UmbControllerHost & { getContext: any
     const auth = await host.getContext(UMB_AUTH_CONTEXT);
     if (!auth) return undefined;
     const api = auth.getOpenApiConfiguration();
-    const response = await fetch(`${api.base}${CONFIG_PATH}`, {
-      credentials: api.credentials,
-      headers: { Authorization: `Bearer ${await api.token()}` },
-    });
+    // The Management API authenticates with the backoffice auth cookie (no bearer token since Umbraco 19).
+    const response = await fetch(`${api.base}${CONFIG_PATH}`, { credentials: api.credentials ?? 'include' });
     if (!response.ok) return undefined;
     const body = await response.json();
     return {

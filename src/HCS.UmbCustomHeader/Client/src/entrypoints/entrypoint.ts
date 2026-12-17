@@ -6,7 +6,7 @@ import { loadGroupedNavConfig } from '../config/config.repository.js';
 import '../elements/hcs-header-sections.element.js';
 
 const HEADER_TAG = 'umb-backoffice-header';
-const SUPPORTED_MAJOR = 17;
+const SUPPORTED_MAJOR = 19;
 const VERSION_TIMEOUT_MS = 5000;
 const EXPECTED_CHILDREN = ['umb-backoffice-header-logo', 'umb-backoffice-header-sections', 'umb-backoffice-header-apps'];
 

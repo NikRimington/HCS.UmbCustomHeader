@@ -13,15 +13,15 @@
   "PackageType": "Package",
   "Screenshots": [
     {
-      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/header-grouped.png",
+      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/header-grouped.png",
       "Caption": "Sections grouped into Management and Add-ons dropdowns in the backoffice header"
     },
     {
-      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/dropdown-management.png",
+      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/dropdown-management.png",
       "Caption": "The Management dropdown, showing Settings, Users and Members"
     },
     {
-      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/dropdown-addons.png",
+      "ImageUrl": "https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/dropdown-addons.png",
       "Caption": "An Add-ons dropdown, listing only the sections the current user can access"
     }
   ],
