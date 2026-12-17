@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/main/docs/images/icon.png" alt="HCS.UmbCustomHeader logo" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/icon.png" alt="HCS.UmbCustomHeader logo" width="96"></p>
 
 # Grouped Navigation
 
@@ -6,7 +6,7 @@ Group Umbraco backoffice sections into dropdowns in the top navigation, driven b
 
 Presentation only: grouping never grants or hides access. Sections still come from the user's group permissions and manifest conditions, and Umbraco's own route guards still apply.
 
-![Backoffice header with Management and Add-ons groups](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/main/docs/images/header-grouped.png)
+![Backoffice header with Management and Add-ons groups](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/header-grouped.png)
 
 ## Install
 
@@ -40,7 +40,7 @@ Environment variables use the same path with double underscores, for example `HC
 
 The dropdown lists only the sections the current user can access:
 
-![Add-ons dropdown open](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/main/docs/images/dropdown-addons.png)
+![Add-ons dropdown open](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/dropdown-addons.png)
 
 | Setting | Notes |
 |---|---|

@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ['dev/umb*']
   pull_request:
 
 permissions:
   contents: read
 
-# A newer push to the same PR cancels the run in progress; runs on main always finish.
+# A newer push to the same PR cancels the run in progress; runs on the dev/umb* branches always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -96,7 +96,7 @@ jobs:
         if: failure()
         run: tail -100 site.log
 
-  # The single required check for main, so the ruleset doesn't change when the matrix does.
+  # The single required check for the dev/umb* branches, so the ruleset doesn't change when the matrix does.
   # always() matters: a skipped required check counts as passing.
   ci-ok:
     if: always()
