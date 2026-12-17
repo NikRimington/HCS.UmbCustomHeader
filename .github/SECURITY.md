@@ -2,7 +2,12 @@
 
 ## Supported versions
 
-Only the latest release of HCS.UmbCustomHeader receives security fixes.
+Security fixes go into the latest release of each supported major:
+
+| Package version | Umbraco | Branch |
+|---|---|---|
+| 2.x (in development) | 19 | `dev/umb19` |
+| 1.x | 17 | `dev/umb17` |
 
 ## Reporting a vulnerability
 

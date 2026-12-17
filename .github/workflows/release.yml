@@ -1,11 +1,14 @@
 name: Release Package
 
-# This action will start when a correctly formatted tag is pushed (e.g. 0.1.0)
+# Runs when a GitHub Release is published. The Release's tag is the package version
+# (X.Y.Z, or X.Y.Z-suffix for a prerelease) and its major picks the Umbraco line:
+#   1.x -> dev/umb17 (Umbraco 17)
+#   2.x -> dev/umb19 (Umbraco 19)
+# Add a line to the map in "Check version and branch" when a new dev/umb* branch starts.
 
 on:
-  push:
-    tags:
-      - "[0-9]+.[0-9]+.[0-9]+"
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -20,13 +23,44 @@ jobs:
     environment: nuget
 
     permissions:
-      contents: read
+      contents: write # upload the package to the GitHub Release
       id-token: write # OIDC token exchanged for a short-lived NuGet API key
 
     steps:
 
     - name: Checkout repository
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # the branch check below needs history
+
+    - name: Check version and branch
+      shell: bash
+      env:
+        VERSION: ${{ github.event.release.tag_name }}
+        PRERELEASE: ${{ github.event.release.prerelease }}
+      run: |
+        if [[ ! "$VERSION" =~ ^([0-9]+)\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+          echo "::error::Release tag '$VERSION' is not X.Y.Z or X.Y.Z-suffix."; exit 1
+        fi
+        major="${BASH_REMATCH[1]}"; suffix="${BASH_REMATCH[2]}"
+
+        case "$major" in
+          1) branch=dev/umb17 ;;
+          2) branch=dev/umb19 ;;
+          *) echo "::error::No dev/umb* branch is mapped to major $major in release.yml."; exit 1 ;;
+        esac
+
+        if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch"; then
+          echo "::error::$VERSION must be tagged on a commit in $branch."; exit 1
+        fi
+
+        # NuGet decides prerelease from the version suffix, so keep the two in step.
+        if [[ "$PRERELEASE" == "true" && -z "$suffix" ]]; then
+          echo "::error::Release is marked as a prerelease but $VERSION has no -suffix (e.g. $VERSION-beta.1)."; exit 1
+        fi
+        if [[ "$PRERELEASE" != "true" && -n "$suffix" ]]; then
+          echo "::error::$VERSION has a prerelease suffix, so mark the GitHub Release as a prerelease."; exit 1
+        fi
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
@@ -49,7 +83,9 @@ jobs:
       run: dotnet test test/HCS.UmbCustomHeader.Tests
 
     - name: Build & Pack
-      run: dotnet pack src\HCS.UmbCustomHeader\HCS.UmbCustomHeader.csproj -c Release /p:Version=${{github.ref_name}}
+      env:
+        VERSION: ${{ github.event.release.tag_name }}
+      run: dotnet pack src\HCS.UmbCustomHeader\HCS.UmbCustomHeader.csproj -c Release -o artifacts /p:Version=$env:VERSION
 
     # The key lasts an hour, so request it right before pushing.
     - name: NuGet login
@@ -59,4 +95,11 @@ jobs:
         user: ${{secrets.NUGET_USER}}
 
     - name: Push to NuGet
-      run: dotnet nuget push **\*.nupkg -k ${{steps.login.outputs.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json --skip-duplicate
+      run: dotnet nuget push artifacts\*.nupkg -k ${{steps.login.outputs.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json --skip-duplicate
+
+    - name: Attach package to the GitHub Release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ github.event.release.tag_name }}
+      run: gh release upload "$VERSION" artifacts/*.nupkg --clobber
