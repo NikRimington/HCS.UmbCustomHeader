@@ -3,6 +3,8 @@ version: 2
 # Monthly, grouped updates: one PR per ecosystem/folder rather than one per package.
 # Each dev/umb* branch supports one Umbraco major (dev/umb17 -> 17, dev/umb19 -> 19),
 # so Umbraco majors are ignored everywhere: moving to the next major is a new branch.
+# The package's Umbraco range is only ever changed by hand: it sets the minimum Umbraco
+# version consumers need.
 # Dependabot only reads this file from the default branch; the dev/umb19 entries below
 # repeat the dev/umb17 ones with target-branch set. Keep the two halves in step.
 
@@ -17,6 +19,9 @@ updates:
       interval: monthly
     ignore:
       - dependency-name: "Umbraco.*"
+      # Microsoft.Extensions.* majors follow the .NET major, which follows Umbraco.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
     groups:
       package:
         patterns: ["*"]
@@ -32,6 +37,13 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "uSync"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # The test site references the package project, so this group would otherwise
+      # rewrite the package's own Umbraco range (its minimum supported version).
+      - dependency-name: "Umbraco.Cms.Web.Common"
+      - dependency-name: "Umbraco.Cms.Api.Common"
+      - dependency-name: "Umbraco.Cms.Api.Management"
     groups:
       test-site-and-tests:
         patterns: ["*"]
@@ -68,6 +80,9 @@ updates:
       interval: monthly
     ignore:
       - dependency-name: "Umbraco.*"
+      # Microsoft.Extensions.* majors follow the .NET major, which follows Umbraco.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
     groups:
       package:
         patterns: ["*"]
@@ -84,6 +99,13 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "uSync"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # The test site references the package project, so this group would otherwise
+      # rewrite the package's own Umbraco range (its minimum supported version).
+      - dependency-name: "Umbraco.Cms.Web.Common"
+      - dependency-name: "Umbraco.Cms.Api.Common"
+      - dependency-name: "Umbraco.Cms.Api.Management"
     groups:
       test-site-and-tests:
         patterns: ["*"]
