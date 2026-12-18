@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/icon.png" alt="HCS.UmbCustomHeader logo" width="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/icon.png" alt="HCS.UmbCustomHeader logo" width="96"></p>
 
 # Grouped Navigation
 
@@ -6,7 +6,7 @@ Group Umbraco backoffice sections into dropdowns in the top navigation, driven b
 
 Presentation only: grouping never grants or hides access. Sections still come from the user's group permissions and manifest conditions, and Umbraco's own route guards still apply.
 
-![Backoffice header with Management and Add-ons groups](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/header-grouped.png)
+![Backoffice header with Management and Add-ons groups](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/header-grouped.png)
 
 ## Install
 
@@ -14,7 +14,7 @@ Presentation only: grouping never grants or hides access. Sections still come fr
 dotnet add package HCS.UmbCustomHeader
 ```
 
-Requires Umbraco CMS 17.x.
+Requires Umbraco CMS 19.x.
 
 ## Configure
 
@@ -40,7 +40,7 @@ Environment variables use the same path with double underscores, for example `HC
 
 The dropdown lists only the sections the current user can access:
 
-![Add-ons dropdown open](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb17/docs/images/dropdown-addons.png)
+![Add-ons dropdown open](https://raw.githubusercontent.com/NikRimington/HCS.UmbCustomHeader/dev/umb19/docs/images/dropdown-addons.png)
 
 | Setting | Notes |
 |---|---|
@@ -51,11 +51,11 @@ The dropdown lists only the sections the current user can access:
 | `Weight` | Optional. Places the group by weight among top-level items (higher first) instead of at its first member. |
 | `Sections` | Section aliases, in dropdown order. Unknown or inaccessible aliases are ignored. |
 
-Section aliases (checked against Umbraco 17.7 with Forms 17.6, Commerce 17.2 and Workflow 17.5):
+Section aliases (checked against Umbraco 19.0 with Forms 19.0, Commerce 19.0 and Workflow 19.0):
 
 | Section | Alias |
 |---|---|
-| Content, Media, Settings, Packages, Users, Members, Translation | `Umb.Section.<Name>` (Users is `Umb.Section.Users`, Members is `Umb.Section.Members`) |
+| Content, Media, Settings, Packages, Users, Members, Translation, Library | `Umb.Section.<Name>` (Users is `Umb.Section.Users`, Members is `Umb.Section.Members`) |
 | Forms | `Umb.Section.Forms` |
 | Workflow | `Umb.Section.Workflow` |
 | Commerce | `commerce` |

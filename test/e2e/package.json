@@ -10,7 +10,7 @@
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.0.0",
     "@umbraco/json-models-builders": "^18.0.2",
-    "@umbraco/playwright-testhelpers": "^17.0.0",
+    "@umbraco/playwright-testhelpers": "^18.0.5",
     "tslib": "^2.8.1",
     "typescript": "^7.0.2"
   }

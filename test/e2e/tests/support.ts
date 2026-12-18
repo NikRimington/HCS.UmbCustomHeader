@@ -21,15 +21,12 @@ export interface TestUser {
   password: string;
 }
 
-const bearer = new WeakMap<Page, string>();
-
-/** Calls the management API with the Bearer token the backoffice itself used on this page. */
+/** Calls the management API as the page's user: since Umbraco 19 it authenticates with the backoffice auth cookie, which page.request shares. */
 async function call(page: Page, method: 'GET' | 'POST' | 'DELETE' | 'PUT', path: string, data?: unknown) {
-  await expect.poll(() => bearer.get(page), { message: 'no backoffice bearer token seen' }).toBeTruthy();
   return page.request.fetch(`${api}${path}`, {
     method,
     data: data as object | undefined,
-    headers: { Authorization: bearer.get(page)!, 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json' },
   });
 }
 
@@ -44,8 +41,11 @@ export async function createUserWithSections(adminPage: Page, user: TestUser, se
     sections,
     languages: [],
     hasAccessToAllLanguages: true,
+    hasAccessToInvariantForVariant: true,
     documentRootAccess: true,
     mediaRootAccess: true,
+    elementRootAccess: true,
+    documentBlueprintRootAccess: true,
     fallbackPermissions: ['Umb.Document.Read'],
     permissions: [],
   });
@@ -88,10 +88,6 @@ export async function loginAs(browser: Browser, user: TestUser): Promise<Page> {
 export async function adminPage(browser: Browser): Promise<Page> {
   const context = await browser.newContext({ ignoreHTTPSErrors: true, storageState: process.env.STORAGE_STAGE_PATH });
   const page = await context.newPage();
-  page.on('request', (r) => {
-    const auth = r.headers()['authorization'];
-    if (auth && r.url().includes('/management/api/')) bearer.set(page, auth);
-  });
   await page.goto(`${baseUrl}/umbraco`);
   await page.waitForURL(/\/umbraco\/section\//);
   return page;
