@@ -8,9 +8,9 @@
 
   <ItemGroup>
     <PackageReference Include="Umbraco.Cms" Version="17.9.0" />
-    <PackageReference Include="Umbraco.Commerce" Version="17.3.2" />
-    <PackageReference Include="Umbraco.Community.UmbraDesktop" Version="17.5.1" />
-    <PackageReference Include="Umbraco.Forms" Version="17.7.2" />
+    <PackageReference Include="Umbraco.Commerce" Version="17.3.3" />
+    <PackageReference Include="Umbraco.Community.UmbraDesktop" Version="17.5.3" />
+    <PackageReference Include="Umbraco.Forms" Version="17.8.0" />
     <PackageReference Include="Umbraco.Workflow" Version="17.6.3" />
   </ItemGroup>
 
